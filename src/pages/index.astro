@@ -3,12 +3,13 @@ import AcademicLayout from '../layouts/AcademicLayout.astro';
 import EntryCard from '../components/EntryCard.astro';
 import { profile } from '../data/profile';
 import { interestsIntro, interestTopics } from '../data/interests';
-import { notes } from '../data/notes';
+import { getSyncedNotes } from '../utils/blogFeed';
 import { publications } from '../data/publications';
 import { projects } from '../data/projects';
 import { withBase } from '../utils/url';
 
 const hasProjects = projects.length > 0;
+const syncedNotes = await getSyncedNotes();
 ---
 
 <AcademicLayout hasProjects={hasProjects}>
@@ -76,7 +77,7 @@ const hasProjects = projects.length > 0;
   <section id="notes">
     <h2>Expository Notes &amp; Writing</h2>
     {
-      notes.map((note) => (
+      syncedNotes.map((note) => (
         <EntryCard
           id={note.id}
           title={note.title}
