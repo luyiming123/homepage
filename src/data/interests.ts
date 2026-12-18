@@ -4,22 +4,27 @@ export interface InterestTopic {
 }
 
 export const interestsIntro =
-  'I am broadly interested in Computer Science, Combinatorics, and the mathematical foundations of computation, with particular focus on the following areas:';
+  'My primary research interests lie in Machine Learning, Deep Learning, Reinforcement Learning, Algorithms, and Learning Theory:';
 
 export const interestTopics: InterestTopic[] = [
   {
-    title: 'Combinatorics & Discrete Mathematics',
+    title: 'Machine Learning & Deep Learning',
     description:
-      'combinatorial structures, enumeration, and discrete methods underlying computer science.',
+      'representation learning, neural network architectures, optimization dynamics, and generalization.',
   },
   {
-    title: 'Probability & Stochastic Processes',
+    title: 'Reinforcement Learning',
     description:
-      'measure-theoretic probability, filtrations, martingales, and stopping times.',
+      'sequential decision-making, value-based and policy-gradient methods, and exploration.',
   },
   {
-    title: 'Algorithms & Theoretical Computer Science',
+    title: 'Algorithms',
     description:
-      'algorithmic design, computational complexity, and formal reasoning.',
+      'algorithmic design, analysis, and computational efficiency.',
+  },
+  {
+    title: 'Learning Theory',
+    description:
+      'statistical learning theory, generalization bounds, and mathematical foundations of machine learning.',
   },
 ];
