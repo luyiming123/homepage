@@ -27,7 +27,7 @@ export const profile: ProfileConfig = {
   role: 'B.S. Student in Computer Science',
   affiliation: 'Lanzhou University',
   email: 'luym2026@lzu.edu.cn',
-  emailDisplay: 'luym2026 [at] lzu.edu.cn',
+  emailDisplay: 'luym2026@lzu.edu.cn',
   githubHandle: 'luyiming123',
   githubUrl: 'https://github.com/luyiming123',
   blogUrl: 'https://luyiming123.github.io/',
