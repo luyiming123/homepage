@@ -38,10 +38,10 @@ export const profile: ProfileConfig = {
   // Place a PDF at public/cv.pdf and uncomment below to display [CV]:
   // cvUrl: 'cv.pdf',
   metaDescription:
-    'Academic homepage of Yiming Lu, an undergraduate in Computer Science at Lanzhou University interested in machine learning, deep learning, reinforcement learning, algorithms, and learning theory.',
+    'Academic homepage of Yiming Lu, an undergraduate in Computer Science at Lanzhou University.',
   bioParagraphs: [
     'I am an undergraduate student majoring in Computer Science and Technology at Lanzhou University.',
-    'My academic interests center on machine learning, deep learning, reinforcement learning, algorithms, and learning theory. I also maintain expository reading notes and technical writing on my blog.',
+    'I am currently exploring and learning broadly across computer science and mathematics, and occasionally share expository reading notes and technical writing on my blog.',
   ],
   license: {
     name: 'CC BY-NC-SA 4.0',

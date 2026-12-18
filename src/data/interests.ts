@@ -4,27 +4,8 @@ export interface InterestTopic {
 }
 
 export const interestsIntro =
-  'My primary research interests lie in Machine Learning, Deep Learning, Reinforcement Learning, Algorithms, and Learning Theory:';
+  'I have no research interests yet—currently exploring and learning broadly across computer science and mathematics.';
 
 export const interestTopics: InterestTopic[] = [
-  {
-    title: 'Machine Learning & Deep Learning',
-    description:
-      'representation learning, neural network architectures, optimization dynamics, and generalization.',
-  },
-  {
-    title: 'Reinforcement Learning',
-    description:
-      'sequential decision-making, value-based and policy-gradient methods, and exploration.',
-  },
-  {
-    title: 'Algorithms',
-    description:
-      'algorithmic design, analysis, and computational efficiency.',
-  },
-  {
-    title: 'Learning Theory',
-    description:
-      'statistical learning theory, generalization bounds, and mathematical foundations of machine learning.',
-  },
+  // Add specific topics later as { title: '...', description: '...' }
 ];

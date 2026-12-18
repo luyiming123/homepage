@@ -55,15 +55,17 @@ const hasProjects = projects.length > 0;
   <section id="interests">
     <h2>Research Interests</h2>
     <p>{interestsIntro}</p>
-    <ul class="square-list">
-      {
-        interestTopics.map((topic) => (
-          <li>
-            <strong>{topic.title}</strong> &mdash; {topic.description}
-          </li>
-        ))
-      }
-    </ul>
+    {
+      interestTopics.length > 0 && (
+        <ul class="square-list">
+          {interestTopics.map((topic) => (
+            <li>
+              <strong>{topic.title}</strong> &mdash; {topic.description}
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </section>
 
   <section id="notes">
