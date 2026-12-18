@@ -12,6 +12,7 @@ export interface ProfileConfig {
   sourceUrl: string;
   avatarPath: string;
   avatarAlt: string;
+  avatarCaption?: string;
   cvUrl?: string;
   metaDescription: string;
   bioParagraphs: string[];
@@ -35,6 +36,7 @@ export const profile: ProfileConfig = {
   sourceUrl: 'https://github.com/luyiming123/homepage',
   avatarPath: 'images/avatar.jpg',
   avatarAlt: 'Avatar of Yiming Lu',
+  avatarCaption: 'Photoed at Changzhou Senior High School of Jiangsu Province',
   // Place a PDF at public/cv.pdf and uncomment below to display [CV]:
   // cvUrl: 'cv.pdf',
   metaDescription:

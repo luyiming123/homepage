@@ -20,14 +20,19 @@ const hasProjects = projects.length > 0;
   </header>
 
   <div class="profile-grid">
-    <div class="avatar-frame">
+    <figure class="avatar-frame" tabindex="0">
       <img
         src={withBase(profile.avatarPath)}
         alt={profile.avatarAlt}
         width="172"
         height="172"
       />
-    </div>
+      {
+        profile.avatarCaption && (
+          <figcaption class="avatar-caption">{profile.avatarCaption}</figcaption>
+        )
+      }
+    </figure>
 
     <div class="profile-meta">
       <p class="profile-role">{profile.role}</p>
