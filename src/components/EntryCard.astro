@@ -1,0 +1,71 @@
+---
+import type { EntryLink } from '../data/notes';
+
+interface Props {
+  id: string;
+  title: string;
+  italicTitle?: boolean;
+  metaPrimary?: string;
+  metaSecondary?: string;
+  links?: EntryLink[];
+  summary?: string;
+}
+
+const {
+  id,
+  title,
+  italicTitle = false,
+  metaPrimary,
+  metaSecondary,
+  links = [],
+  summary,
+} = Astro.props;
+
+const summaryId = `summary-${id}`;
+---
+
+<article class="entry-item">
+  <p class="entry-title-row">
+    <span class={italicTitle ? 'entry-title entry-title--italic' : 'entry-title'}>
+      {title}
+    </span>
+  </p>
+
+  {metaPrimary && <p class="entry-meta">{metaPrimary}</p>}
+  {metaSecondary && <p class="entry-meta entry-meta-mono">{metaSecondary}</p>}
+
+  {
+    (links.length > 0 || summary) && (
+      <div class="entry-actions">
+        {links.map((link) => (
+          <a
+            class="bracket-link"
+            href={link.href}
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener' : undefined}
+          >
+            [{link.label}]
+          </a>
+        ))}
+        {summary && (
+          <button
+            type="button"
+            class="summary-toggle"
+            aria-expanded="false"
+            aria-controls={summaryId}
+          >
+            [summary]
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  {
+    summary && (
+      <div id={summaryId} class="summary-box" hidden>
+        {summary}
+      </div>
+    )
+  }
+</article>

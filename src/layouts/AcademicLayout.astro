@@ -1,0 +1,133 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import { profile } from '../data/profile';
+import { withBase } from '../utils/url';
+import '../styles/academic.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  hasProjects?: boolean;
+}
+
+const {
+  title = `${profile.nameEn} · Academic Homepage`,
+  description = profile.metaDescription,
+  hasProjects = false,
+} = Astro.props;
+
+const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase('')}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.nameEn} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('favicon.ico')} sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href={withBase('favicon-32x32.png')}
+    />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="page-shell">
+      <Sidebar hasProjects={hasProjects} />
+
+      <main id="main" class="main-column">
+        <slot />
+
+        <footer class="site-footer">
+          <p>
+            &copy; <span id="year">2026</span> {profile.nameEn} &middot; Built
+            with <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>
+            &middot;
+            <a href={profile.license.url} target="_blank" rel="noopener">
+              {profile.license.name}
+            </a>
+            &middot;
+            <a href={profile.sourceUrl} target="_blank" rel="noopener">
+              [Source]
+            </a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var yearEl = document.getElementById('year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // Toggle expandable summary boxes (Lijie Chen style)
+        var toggles = document.querySelectorAll('.summary-toggle');
+        toggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('aria-controls');
+            if (!targetId) return;
+            var box = document.getElementById(targetId);
+            if (!box) return;
+            var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+            btn.textContent = isExpanded ? '[summary]' : '[hide summary]';
+            box.hidden = isExpanded;
+          });
+        });
+
+        // Lightweight scrollspy for sidebar navigation links
+        var navLinks = Array.prototype.slice.call(
+          document.querySelectorAll('.sidebar-list a[data-section]')
+        );
+        if (!navLinks.length || !('IntersectionObserver' in window)) return;
+
+        var sectionMap = new Map();
+        navLinks.forEach(function (link) {
+          var id = link.getAttribute('data-section');
+          if (!id) return;
+          var el = document.getElementById(id);
+          if (el) sectionMap.set(el, link);
+        });
+
+        function setCurrent(activeLink) {
+          navLinks.forEach(function (l) {
+            l.classList.toggle('current', l === activeLink);
+          });
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var matched = sectionMap.get(entry.target);
+                if (matched) setCurrent(matched);
+              }
+            });
+          },
+          { rootMargin: '-15% 0px -65% 0px', threshold: 0 }
+        );
+
+        sectionMap.forEach(function (_link, el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>
