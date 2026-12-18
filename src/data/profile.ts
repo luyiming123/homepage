@@ -34,7 +34,7 @@ export const profile: ProfileConfig = {
   blogDisplay: 'luyiming123.github.io',
   sourceUrl: 'https://github.com/luyiming123/homepage',
   avatarPath: 'images/avatar.jpg',
-  avatarAlt: 'Combinatorial cycle diagram representing Yiming Lu',
+  avatarAlt: 'Avatar of Yiming Lu',
   // Place a PDF at public/cv.pdf and uncomment below to display [CV]:
   // cvUrl: 'cv.pdf',
   metaDescription:
