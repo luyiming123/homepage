@@ -13,20 +13,38 @@ const syncedNotes = await getSyncedNotes();
 ---
 
 <AcademicLayout hasProjects={hasProjects}>
-  <header id="toptitle">
-    <h1>
-      {profile.nameEn}
-      <span class="name-cn" lang="zh-CN">{profile.nameCn}</span>
-    </h1>
-  </header>
+  <section class="hero" aria-label="Profile">
+    <div class="hero-main">
+      <h1>
+        {profile.nameEn}
+        <span class="name-cn" lang="zh-CN">{profile.nameCn}</span>
+      </h1>
+      <p class="hero-role">{profile.role}</p>
+      <p class="hero-affiliation">{profile.affiliation}</p>
 
-  <div class="profile-grid">
+      <p class="hero-links">
+        <a href={`mailto:${profile.email}`}>Email</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={profile.githubUrl} target="_blank" rel="me noopener">GitHub</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={profile.blogUrl} target="_blank" rel="noopener">Blog</a>
+        {
+          profile.cvUrl && (
+            <>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href={withBase(profile.cvUrl)}>CV</a>
+            </>
+          )
+        }
+      </p>
+    </div>
+
     <figure class="avatar-frame" tabindex="0">
       <img
         src={withBase(profile.avatarPath)}
         alt={profile.avatarAlt}
-        width="172"
-        height="172"
+        width="136"
+        height="136"
       />
       {
         profile.avatarCaption && (
@@ -34,36 +52,18 @@ const syncedNotes = await getSyncedNotes();
         )
       }
     </figure>
+  </section>
 
-    <div class="profile-meta">
-      <p class="profile-role">{profile.role}</p>
-      <p class="profile-affiliation">{profile.affiliation}</p>
-      <p class="profile-email">
-        Email: <a href={`mailto:${profile.email}`}>{profile.emailDisplay}</a>
-      </p>
-      <p class="bracket-links">
-        <a href={`mailto:${profile.email}`}>[Email]</a>
-        <a href={profile.githubUrl} target="_blank" rel="me noopener">
-          [GitHub]
-        </a>
-        <a href={profile.blogUrl} target="_blank" rel="noopener">
-          [Blog]
-        </a>
-        {profile.cvUrl && <a href={withBase(profile.cvUrl)}>[CV]</a>}
-      </p>
-    </div>
-  </div>
-
-  <div class="bio-block">
+  <div class="bio">
     {profile.bioParagraphs.map((paragraph) => <p>{paragraph}</p>)}
   </div>
 
-  <section id="interests">
+  <section id="interests" class="section">
     <h2>Research Interests</h2>
-    <p>{interestsIntro}</p>
+    <p class="section-body">{interestsIntro}</p>
     {
       interestTopics.length > 0 && (
-        <ul class="square-list">
+        <ul class="plain-list">
           {interestTopics.map((topic) => (
             <li>
               <strong>{topic.title}</strong> &mdash; {topic.description}
@@ -74,42 +74,46 @@ const syncedNotes = await getSyncedNotes();
     }
   </section>
 
-  <section id="notes">
+  <section id="notes" class="section">
     <h2>Expository Notes &amp; Writing</h2>
-    {
-      syncedNotes.map((note) => (
-        <EntryCard
-          id={note.id}
-          title={note.title}
-          metaPrimary={`${note.category} · ${note.date}${
-            note.topics?.length ? ` · ${note.topics.join(', ')}` : ''
-          }`}
-          links={note.links}
-          summary={note.summary}
-        />
-      ))
-    }
-    <p class="section-note">
-      Full archive and technical posts are hosted on my{' '}
-      <a href={profile.blogUrl} target="_blank" rel="noopener">Hugo blog ({profile.blogDisplay})</a>.
+    <div class="entry-list">
+      {
+        syncedNotes.map((note) => (
+          <EntryCard
+            id={note.id}
+            title={note.title}
+            metaPrimary={`${note.category} · ${note.date}${
+              note.topics?.length ? ` · ${note.topics.join(', ')}` : ''
+            }`}
+            links={note.links}
+            summary={note.summary}
+          />
+        ))
+      }
+    </div>
+    <p class="section-footnote">
+      Full archive hosted at{' '}
+      <a href={profile.blogUrl} target="_blank" rel="noopener">{profile.blogDisplay} &#8599;</a>.
     </p>
   </section>
 
-  <section id="publications">
+  <section id="publications" class="section">
     <h2>Publications</h2>
     {
       publications.length > 0 ? (
-        publications.map((pub) => (
-          <EntryCard
-            id={pub.id}
-            title={pub.title}
-            italicTitle={true}
-            metaPrimary={pub.authors}
-            metaSecondary={`${pub.venue}, ${pub.year}${pub.note ? ` (${pub.note})` : ''}`}
-            links={pub.links}
-            summary={pub.summary}
-          />
-        ))
+        <div class="entry-list">
+          {publications.map((pub) => (
+            <EntryCard
+              id={pub.id}
+              title={pub.title}
+              italicTitle={true}
+              metaPrimary={pub.authors}
+              metaSecondary={`${pub.venue}, ${pub.year}${pub.note ? ` (${pub.note})` : ''}`}
+              links={pub.links}
+              summary={pub.summary}
+            />
+          ))}
+        </div>
       ) : (
         <p class="muted-italic">
           No formal publications yet; preprints and manuscripts will appear here.
@@ -120,42 +124,48 @@ const syncedNotes = await getSyncedNotes();
 
   {
     hasProjects && (
-      <section id="projects">
+      <section id="projects" class="section">
         <h2>Projects</h2>
-        {projects.map((project) => (
-          <EntryCard
-            id={project.id}
-            title={project.title}
-            metaPrimary={project.period}
-            metaSecondary={project.description}
-            links={project.links}
-          />
-        ))}
+        <div class="entry-list">
+          {projects.map((project) => (
+            <EntryCard
+              id={project.id}
+              title={project.title}
+              metaPrimary={project.period}
+              metaSecondary={project.description}
+              links={project.links}
+            />
+          ))}
+        </div>
       </section>
     )
   }
 
-  <section id="contact">
+  <section id="contact" class="section">
     <h2>Contact</h2>
-    <ul class="contact-list">
-      <li>
-        <span class="contact-label">Email</span>
-        <a class="mono" href={`mailto:${profile.email}`}>
-          {profile.email}
-        </a>
-      </li>
-      <li>
-        <span class="contact-label">GitHub</span>
-        <a href={profile.githubUrl} target="_blank" rel="me noopener">
-          @{profile.githubHandle}
-        </a>
-      </li>
-      <li>
-        <span class="contact-label">Blog</span>
-        <a href={profile.blogUrl} target="_blank" rel="noopener">
-          {profile.blogDisplay}
-        </a>
-      </li>
-    </ul>
+    <dl class="contact-grid">
+      <div class="contact-row">
+        <dt>Email</dt>
+        <dd>
+          <a class="mono" href={`mailto:${profile.email}`}>{profile.email}</a>
+        </dd>
+      </div>
+      <div class="contact-row">
+        <dt>GitHub</dt>
+        <dd>
+          <a href={profile.githubUrl} target="_blank" rel="me noopener">
+            @{profile.githubHandle}
+          </a>
+        </dd>
+      </div>
+      <div class="contact-row">
+        <dt>Blog</dt>
+        <dd>
+          <a href={profile.blogUrl} target="_blank" rel="noopener">
+            {profile.blogDisplay}
+          </a>
+        </dd>
+      </div>
+    </dl>
   </section>
 </AcademicLayout>

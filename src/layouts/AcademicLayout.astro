@@ -1,5 +1,5 @@
 ---
-import Sidebar from '../components/Sidebar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { profile } from '../data/profile';
 import { withBase } from '../utils/url';
 import '../styles/academic.css';
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const {
-  title = `${profile.nameEn} · Academic Homepage`,
+  title = `${profile.nameEn} — Academic Homepage`,
   description = profile.metaDescription,
   hasProjects = false,
 } = Astro.props;
@@ -27,6 +27,7 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.nameEn} />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
@@ -44,30 +45,30 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
     />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="page-shell">
-      <Sidebar hasProjects={hasProjects} />
+    <div class="page">
+      <SiteHeader hasProjects={hasProjects} />
 
-      <main id="main" class="main-column">
+      <main id="main">
         <slot />
-
-        <footer class="site-footer">
-          <p>
-            &copy; <span id="year">2026</span> {profile.nameEn} &middot; Built
-            with <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>
-            &middot;
-            <a href={profile.license.url} target="_blank" rel="noopener">
-              {profile.license.name}
-            </a>
-            &middot;
-            <a href={profile.sourceUrl} target="_blank" rel="noopener">
-              [Source]
-            </a>
-          </p>
-        </footer>
       </main>
+
+      <footer class="site-footer">
+        <p class="footer-left">
+          &copy; <span id="year">2026</span> {profile.nameEn} &middot;{' '}
+          <a href={profile.license.url} target="_blank" rel="noopener">
+            {profile.license.name}
+          </a>
+        </p>
+        <p class="footer-right">
+          Built with{' '}
+          <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>
+          &middot;{' '}
+          <a href={profile.sourceUrl} target="_blank" rel="noopener">Source</a>
+        </p>
+      </footer>
     </div>
 
     <script is:inline>
@@ -77,7 +78,7 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
           yearEl.textContent = String(new Date().getFullYear());
         }
 
-        // Toggle expandable summary boxes (Lijie Chen style)
+        // Toggle expandable summary blocks
         var toggles = document.querySelectorAll('.summary-toggle');
         toggles.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -87,14 +88,14 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
             if (!box) return;
             var isExpanded = btn.getAttribute('aria-expanded') === 'true';
             btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
-            btn.textContent = isExpanded ? '[summary]' : '[hide summary]';
+            btn.textContent = isExpanded ? 'summary' : 'hide summary';
             box.hidden = isExpanded;
           });
         });
 
-        // Lightweight scrollspy for sidebar navigation links
+        // Subtle scrollspy for top navigation links
         var navLinks = Array.prototype.slice.call(
-          document.querySelectorAll('.sidebar-list a[data-section]')
+          document.querySelectorAll('.site-nav a[data-section]')
         );
         if (!navLinks.length || !('IntersectionObserver' in window)) return;
 
@@ -108,7 +109,13 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
 
         function setCurrent(activeLink) {
           navLinks.forEach(function (l) {
-            l.classList.toggle('current', l === activeLink);
+            var isActive = l === activeLink;
+            l.classList.toggle('current', isActive);
+            if (isActive) {
+              l.setAttribute('aria-current', 'location');
+            } else {
+              l.removeAttribute('aria-current');
+            }
           });
         }
 
@@ -121,7 +128,7 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
               }
             });
           },
-          { rootMargin: '-15% 0px -65% 0px', threshold: 0 }
+          { rootMargin: '-20% 0px -68% 0px', threshold: 0 }
         );
 
         sectionMap.forEach(function (_link, el) {
