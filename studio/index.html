@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Homepage Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#18594c"/><path d="M8 23V9m16 14V9M8 16h16M12 9v14m8-14v14" stroke="white" stroke-width="1.5"/></svg>Homepage Studio</h1>
+    <a href="https://luyiming123.github.io/homepage/" target="_blank" rel="noopener">View site ↗</a>
+    <span id="status" role="status">Loading…</span>
+    <button id="save" title="Save locally (Ctrl+S)" disabled>Save</button>
+    <button id="publish" class="primary" disabled>Publish to GitHub ↗</button>
+  </header>
+  <main>
+    <aside>
+      <nav id="tabs" aria-label="Content"></nav>
+      <form id="editor" autocomplete="off"></form>
+    </aside>
+    <section class="stage">
+      <div class="bar">
+        <strong><i></i> Live preview</strong>
+        <span id="preview-status"></span>
+        <div class="devices">
+          <button id="desktop" aria-pressed="true">Desktop</button>
+          <button id="mobile" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+      <div class="canvas">
+        <iframe title="Homepage preview" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="alert" hidden>
+    <button aria-label="Dismiss">×</button><span></span>
+    <a href="https://github.com/luyiming123/homepage/actions" target="_blank" rel="noopener" hidden>View deployment ↗</a>
+  </div>
+  <script type="module" src="/studio.js"></script>
+</body>
+</html>

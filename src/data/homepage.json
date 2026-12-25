@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "nameEn": "Yiming Lu",
+    "nameCn": "陆一鸣",
+    "role": "B.S. Student in Computer Science",
+    "affiliation": "Lanzhou University",
+    "email": "luym2026@lzu.edu.cn",
+    "githubHandle": "luyiming123",
+    "githubUrl": "https://github.com/luyiming123",
+    "blogUrl": "https://luyiming123.github.io/",
+    "blogDisplay": "luyiming123.github.io",
+    "sourceUrl": "https://github.com/luyiming123/homepage",
+    "avatarPath": "images/avatar.jpg",
+    "avatarAlt": "Avatar of Yiming Lu",
+    "avatarCaption": "Photoed at Changzhou Senior High School of Jiangsu Province",
+    "cvUrl": "",
+    "metaDescription": "Academic homepage of Yiming Lu, an undergraduate in Computer Science at Lanzhou University.",
+    "bioParagraphs": [
+      "I am an undergraduate student majoring in Computer Science and Technology at Lanzhou University.",
+      "I am currently exploring and learning broadly across computer science and mathematics, and occasionally share expository reading notes and technical writing on my blog."
+    ],
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "interestsIntro": "I have no research interests yet—currently exploring and learning broadly across computer science and mathematics.",
+  "interestTopics": [],
+  "syncBlog": true,
+  "notes": [
+    {
+      "id": "martingales-stopping-times",
+      "title": "Martingales, Stopping Times, and Convergence Theorems",
+      "links": [
+        {
+          "label": "blog post",
+          "href": "https://luyiming123.github.io/posts/martingales-stopping-times-convergence/"
+        }
+      ],
+      "date": "Oct 2026",
+      "category": "Expository Note",
+      "summary": "Reading and lecture notes developing the foundations of discrete-time martingales: filtrations and adapted processes, conditional expectation and Jensen's inequality, stopping times, Doob's Optional Stopping Theorem, and martingale convergence theorems.",
+      "topics": [
+        "Probability Theory",
+        "Stochastic Processes"
+      ]
+    }
+  ],
+  "publications": [],
+  "projects": [],
+  "order": [
+    "interests",
+    "notes",
+    "publications",
+    "projects",
+    "contact"
+  ]
+}

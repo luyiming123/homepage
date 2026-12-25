@@ -1,4 +1,4 @@
-import { notes, type NoteEntry } from '../data/notes';
+import type { NoteEntry } from '../data/homepage';
 
 interface BlogIndexItem {
   title?: string;
@@ -29,11 +29,19 @@ function cleanExcerpt(raw: string): string {
   return plain.length > 220 ? `${plain.slice(0, 217)}...` : plain;
 }
 
+let cachedFeed: Promise<BlogIndexItem[]> | undefined;
+let expires = 0;
+
+async function fetchFeed(): Promise<BlogIndexItem[]> {
+  const res = await fetch(BLOG_INDEX_URL, { signal: AbortSignal.timeout(5000) });
+  return res.ok ? await res.json() as BlogIndexItem[] : [];
+}
+
 /**
  * Fetch latest posts from the Hugo blog index.json at build time,
- * merging with curated entries in src/data/notes.ts and falling back safely if offline.
+ * merging with curated entries in src/data/homepage.json and falling back safely if offline.
  */
-export async function getSyncedNotes(limit = 5): Promise<NoteEntry[]> {
+export async function getSyncedNotes(notes: NoteEntry[], limit = 5): Promise<NoteEntry[]> {
   const curatedByUrl = new Map<string, NoteEntry>();
   for (const item of notes) {
     for (const link of item.links) {
@@ -42,16 +50,12 @@ export async function getSyncedNotes(limit = 5): Promise<NoteEntry[]> {
   }
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(BLOG_INDEX_URL, { signal: controller.signal });
-    clearTimeout(timer);
-
-    if (!res.ok) {
-      return notes.slice(0, limit);
+    // Reuse the feed during rapid Studio preview requests.
+    if (!cachedFeed || Date.now() >= expires) {
+      cachedFeed = fetchFeed();
+      expires = Date.now() + 60000;
     }
-
-    const items = (await res.json()) as BlogIndexItem[];
+    const items = await cachedFeed;
     if (!Array.isArray(items) || items.length === 0) {
       return notes.slice(0, limit);
     }
@@ -76,6 +80,7 @@ export async function getSyncedNotes(limit = 5): Promise<NoteEntry[]> {
       } else {
         const isPaper = title.toLowerCase().includes('paper notes');
         merged.push({
+          topics: [],
           id: makeId(permalink, i),
           title,
           date: 'Blog Post',

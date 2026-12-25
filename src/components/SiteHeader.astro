@@ -1,22 +1,18 @@
 ---
-import { profile } from '../data/profile';
+import type { Homepage } from '../data/homepage';
 import { withBase } from '../utils/url';
 
 interface Props {
-  hasProjects?: boolean;
+  profile: Homepage['profile'];
+  sections: Homepage['order'];
 }
 
-const { hasProjects = false } = Astro.props;
-
-const navItems = [
-  { id: 'interests', label: 'Interests', href: '#interests' },
-  { id: 'notes', label: 'Notes', href: '#notes' },
-  { id: 'publications', label: 'Publications', href: '#publications' },
-  ...(hasProjects
-    ? [{ id: 'projects', label: 'Projects', href: '#projects' }]
-    : []),
-  { id: 'contact', label: 'Contact', href: '#contact' },
-];
+const { profile, sections } = Astro.props;
+const labels = {
+  interests: 'Interests', notes: 'Notes', publications: 'Publications',
+  projects: 'Projects', contact: 'Contact',
+};
+const navItems = sections.map(id => ({ id, label: labels[id], href: '#' + id }));
 ---
 
 <header class="site-header">

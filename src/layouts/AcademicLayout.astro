@@ -1,19 +1,21 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
-import { profile } from '../data/profile';
+import type { Homepage } from '../data/homepage';
 import { withBase } from '../utils/url';
 import '../styles/academic.css';
 
 interface Props {
   title?: string;
   description?: string;
-  hasProjects?: boolean;
+  profile: Homepage['profile'];
+  sections: Homepage['order'];
 }
 
 const {
+  profile,
+  sections,
   title = `${profile.nameEn} — Academic Homepage`,
   description = profile.metaDescription,
-  hasProjects = false,
 } = Astro.props;
 
 const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase('')}`;
@@ -49,7 +51,7 @@ const canonicalUrl = `${Astro.site?.toString().replace(/\/+$/, '')}${withBase(''
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="page">
-      <SiteHeader hasProjects={hasProjects} />
+      <SiteHeader profile={profile} sections={sections} />
 
       <main id="main">
         <slot />
